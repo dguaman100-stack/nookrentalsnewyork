@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nook Rentals — Westchester Student Housing</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F2EEF7;
+    --warm-white: #FDFCFF;
+    --charcoal: #2D2B3D;
+    --soft-brown: #7B6E9E;
+    --accent: #A89CC8;
+    --light-tan: #E4DCF0;
+    --green: #6B5B9E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(253,251,247,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-tan);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--charcoal);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  nav ul a:hover { opacity: 1; }
+
+  .nav-cta {
+    background: var(--charcoal);
+    color: var(--warm-white) !important;
+    opacity: 1 !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 0.85rem !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--soft-brown) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 140px 48px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    background: var(--cream);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,169,110,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--green);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    font-weight: 700;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--soft-brown);
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #555;
+    font-weight: 300;
+    max-width: 480px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--soft-brown);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    border: 1.5px solid var(--charcoal);
+    color: var(--charcoal);
+    padding: 14px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--light-tan);
+    transform: translateY(-2px);
+  }
+
+  .hero-visual {
+    position: relative;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .slideshow {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .slideshow .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+  }
+
+  .slideshow .slide.active {
+    opacity: 1;
+  }
+
+  .hero-img-wrap {
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    background: var(--light-tan);
+    position: relative;
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #E4DCF0 0%, #D4C5B0 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--soft-brown);
+  }
+
+  .hero-img-placeholder svg { opacity: 0.4; }
+
+  .hero-img-placeholder p {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    margin: 0;
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: white;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .badge-icon {
+    width: 40px; height: 40px;
+    background: var(--cream);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .badge-text { font-size: 0.8rem; }
+  .badge-text strong { display: block; font-size: 0.95rem; }
+
+  /* FILTERS */
+  .filters-section {
+    padding: 80px 48px 40px;
+    background: var(--warm-white);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--soft-brown);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    margin-bottom: 40px;
+  }
+
+  .filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .filter-btn {
+    padding: 10px 22px;
+    border-radius: 100px;
+    border: 1.5px solid var(--light-tan);
+    background: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--charcoal);
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--charcoal);
+    color: white;
+    border-color: var(--charcoal);
+  }
+
+  /* LISTINGS */
+  .listings {
+    padding: 0 48px 100px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 32px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--light-tan);
+    transition: transform 0.25s, box-shadow 0.25s;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  }
+
+  .card-img {
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #E4DCF0 0%, #D4C5B0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .card-img-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--soft-brown);
+    opacity: 0.5;
+    font-size: 0.8rem;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 14px; left: 14px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .badge-available { background: #E8F5E4; color: var(--green); }
+  .badge-filled { background: #F5E8E8; color: #C0392B; }
+
+  .card-body { padding: 24px; }
+
+  .card-type {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--soft-brown);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .card-location {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-features {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--light-tan);
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: #555;
+  }
+
+  .card-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+
+  .price span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: #888;
+  }
+
+  .card-btn {
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+
+  .card-btn:hover {
+    background: var(--soft-brown);
+    transform: scale(1.03);
+  }
+
+  .card-btn.disabled {
+    background: #CCC;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--charcoal);
+    color: white;
+    padding: 80px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-section .section-label { color: var(--accent); }
+
+  .contact-section .section-title {
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .contact-section p {
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+
+  .form-group label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: border 0.2s;
+    outline: none;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+
+  .form-group select option { background: var(--charcoal); }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .submit-btn {
+    background: var(--accent);
+    color: var(--charcoal);
+    border: none;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+  /* FOOTER */
+  footer {
+    background: #1E1C2E;
+    color: rgba(255,255,255,0.4);
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  footer .logo { color: white; font-size: 1.1rem; }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 520px;
+    width: 100%;
+    position: relative;
+    animation: fadeUp 0.3s ease;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--light-tan);
+    border: none;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+  }
+
+  .modal p { color: #777; font-size: 0.9rem; margin-bottom: 24px; }
+
+  .modal .contact-form input,
+  .modal .contact-form textarea,
+  .modal .contact-form select {
+    background: var(--cream);
+    border: 1.5px solid var(--light-tan);
+    color: var(--charcoal);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    width: 100%;
+    transition: border 0.2s;
+  }
+
+  .modal .contact-form input:focus,
+  .modal .contact-form textarea:focus { border-color: var(--accent); }
+
+  .modal .contact-form label { color: #777; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .modal .submit-btn {
+    background: var(--charcoal);
+    color: white;
+    width: 100%;
+    text-align: center;
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .success-msg .check { font-size: 3rem; margin-bottom: 12px; }
+  .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; }
+  .success-msg p { color: #777; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* HIDDEN */
+  .card.hidden { display: none; }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 20px 60px; }
+    .hero-visual { display: none; }
+    .filters-section, .listings { padding-left: 20px; padding-right: 20px; }
+    .contact-section { grid-template-columns: 1fr; padding: 60px 20px; gap: 40px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Nook<span>.</span></div>
+  <ul>
+    <li><a href="#listings">Listings</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Inquire Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">📍 New Rochelle, Westchester</div>
+    <h1>Your home away<br>from <em>home.</em></h1>
+    <p>Cozy homes and units near IONA where you can actually settle in.</p>
+    <div class="hero-btns">
+      <a href="#listings" class="btn-primary">View Available Units</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-img-wrap">
+      <div class="slideshow">
+        <img class="slide active" src="images/main1.jpeg" alt="Nook Rentals" onerror="this.style.display='none'">
+        <img class="slide" src="images/main2.jpeg" alt="Nook Rentals" onerror="this.style.display='none'">
+        <img class="slide" src="images/main3.jpeg" alt="Nook Rentals" onerror="this.style.display='none'">
+        <img class="slide" src="images/main4.jpeg" alt="Nook Rentals" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="hero-badge">
+      <div class="badge-icon">🎓</div>
+      <div class="badge-text">
+        <strong>IONA Adjacent</strong>
+        Student-friendly leases
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS + LISTINGS -->
+<section class="filters-section" id="listings">
+  <div class="section-label">Available Now</div>
+  <h2 class="section-title">Find Your Nook</h2>
+  <p style="color:#777; font-size:0.9rem; margin-top:-28px; margin-bottom:36px;">Contact us for pricing — we'll find the right fit for you.</p>
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterCards('all', this)">All Units</button>
+    <button class="filter-btn" onclick="filterCards('available', this)">Available Only</button>
+    <button class="filter-btn" onclick="filterCards('single', this)">Single Family</button>
+    <button class="filter-btn" onclick="filterCards('multi', this)">Multi-Family</button>
+  </div>
+</section>
+
+<div class="listings" id="listings-grid">
+
+  <!-- Card 1: Hillside - brother's single family - available -->
+  <div class="card" data-type="single" data-status="available">
+    <div class="card-img">
+      <img src="images/hillside1.jpeg" alt="Hillside House" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<div class=\'card-img-placeholder\'><svg width=\'36\' height=\'36\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\'><path d=\'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z\'/></svg><span>Photo coming soon</span></div><span class=\'card-badge\' style=\'background:#FFF3E0;color:#E65100;\'>Under Construction</span>'">
+      <span class="card-badge" style="background:#FFF3E0;color:#E65100;">Under Construction</span>
+    </div>
+    <div class="card-body">
+      <div class="card-type">Single Family Home</div>
+      <div class="card-title">Hillside House</div>
+      <div class="card-location">📍 New Rochelle, NY · 8 min walk to campus</div>
+      <div class="card-features">
+        <div class="feature">🛏 3 Beds</div>
+        <div class="feature">🚿 1.5 Bath</div>
+        <div class="feature">🚗 Parking</div>
+        <div class="feature">🌿 Yard</div>
+      </div>
+      <div class="card-footer">
+        
+        <span style="font-size:0.75rem;color:var(--soft-brown);">Expected availability: Fall 2026</span>
+        <button class="card-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Join Waitlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 2: Chauncey - multi-family unit 2 - filled -->
+  <div class="card" data-type="multi" data-status="filled">
+    <div class="card-img">
+      <img src="images/chaunceyunit2-1.jpeg" alt="Chauncey Unit 2" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+      <span class="card-badge badge-filled">Currently Filled</span>
+    </div>
+    <div class="card-body">
+      <div class="card-type">Multi-Family · Unit 2</div>
+      <div class="card-title">Chauncey Unit</div>
+      <div class="card-location">📍 New Rochelle, NY · 7 min walk to campus</div>
+      <div class="card-features">
+        <div class="feature">🛏 4 Beds</div>
+        <div class="feature">🚿 2 Bath</div>
+        <div class="feature">🌀 W/D Included</div>
+        <div class="feature">🚗 Street Parking</div>
+        <div class="feature">🌿 Yard</div>
+      </div>
+      <div class="card-footer">
+        <span style="font-size:0.75rem;color:var(--soft-brown);">Expected availability: Fall 2026</span>
+        <button class="card-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Join Waitlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 3: Treno - your single family - filled -->
+  <div class="card" data-type="single" data-status="filled">
+    <div class="card-img">
+      <img src="images/treno1.jpeg" alt="Treno House" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+      <span class="card-badge badge-filled">Currently Filled</span>
+    </div>
+    <div class="card-body">
+      <div class="card-type">Single Family Home</div>
+      <div class="card-title">Treno House</div>
+      <div class="card-location">📍 New Rochelle, NY · 4 min walk to campus</div>
+      <div class="card-features">
+        <div class="feature">🛏 5 Beds</div>
+        <div class="feature">🚿 2 Bath</div>
+        <div class="feature">🌀 W/D Included</div>
+        <div class="feature">🚗 Street Parking</div>
+        <div class="feature">🌿 Yard</div>
+      </div>
+      <div class="card-footer">
+        
+        <span style="font-size:0.75rem;color:var(--soft-brown);">Expected availability: Summer 2026</span>
+        <button class="card-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Join Waitlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card 4: Chauncey Unit 1 - filled -->
+  <div class="card" data-type="multi" data-status="filled">
+    <div class="card-img">
+      <img src="images/chaunceyunit1-1.jpeg" alt="Chauncey Unit 1" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'">
+      <span class="card-badge badge-filled">Currently Filled</span>
+    </div>
+    <div class="card-body">
+      <div class="card-type">Multi-Family · Unit 1</div>
+      <div class="card-title">Chauncey Unit</div>
+      <div class="card-location">📍 New Rochelle, NY · 7 min walk to campus</div>
+      <div class="card-features">
+        <div class="feature">🛏 3 Beds</div>
+        <div class="feature">🚿 1 Bath</div>
+        <div class="feature">🌀 W/D Included</div>
+        <div class="feature">🚗 1 Spot + Street</div>
+        <div class="feature">🌿 Yard</div>
+      </div>
+      <div class="card-footer">
+        
+        <span style="font-size:0.75rem;color:var(--soft-brown);">Expected availability: Fall 2026</span>
+        <button class="card-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Join Waitlist</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div>
+    <div class="section-label">Reach Out</div>
+    <h2 class="section-title">Interested in a unit?</h2>
+    <p>Fill out the form and we'll get back to you quickly. We keep things simple — no agencies, no runaround. Just a straightforward conversation about what you need.</p>
+  </div>
+  <form class="contact-form" action="https://formspree.io/f/xnjrwdov" method="POST">
+    <input type="hidden" name="_subject" value="New Nook Rentals Inquiry">
+    <input type="hidden" name="_next" value="https://nookrentalsnewyork.com">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" name="First Name" placeholder="Alex" required>
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" name="Last Name" placeholder="Smith" required>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" name="Email" placeholder="alex@iona.edu" required>
+    </div>
+    <div class="form-group">
+      <label>Phone</label>
+      <input type="tel" name="Phone" placeholder="(914) 000-0000">
+    </div>
+    <div class="form-group">
+      <label>Interested In</label>
+      <select name="Interested In">
+        <option>Hillside House</option>
+        <option>Chauncey Unit</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea name="Message" placeholder="Tell us a bit about yourself — move-in date, number of roommates, any questions..."></textarea>
+    </div>
+    <button type="submit" class="submit-btn">Send Inquiry →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Nook<span style="color:var(--accent)">.</span></div>
+  <span>© 2026 Nook Rentals · New Rochelle, Westchester</span>
+  <span>Student Housing Near IONA University</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-form-content">
+      <h2>Inquire About This Unit</h2>
+      <p id="modal-unit-name">Let us know you're interested and we'll be in touch.</p>
+      <form class="contact-form" action="https://formspree.io/f/xnjrwdov" method="POST" style="gap:14px">
+        <input type="hidden" name="_subject" value="New Nook Waitlist Request">
+        <input type="hidden" name="_next" value="https://nookrentalsnewyork.com">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="First Name" placeholder="Alex" required>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="Last Name" placeholder="Smith" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" name="Email" placeholder="alex@iona.edu" required>
+        </div>
+        <div class="form-group">
+          <label>Move-in Date</label>
+          <input type="month" name="Move-in Date" required>
+        </div>
+        <div class="form-group">
+          <label>Message (optional)</label>
+          <textarea placeholder="Any questions or details..." style="min-height:80px"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Inquiry →</button>
+      </form>
+    </div>
+    <div class="success-msg" id="modal-success">
+      <div class="check">✅</div>
+      <h3>We got your message!</h3>
+      <p>We'll reach out within 24 hours. Thanks for your interest in Nook Rentals.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Slideshow
+  const slides = document.querySelectorAll('.slide');
+  let validSlides = Array.from(slides).filter(s => s.style.display !== 'none');
+  let current = 0;
+
+  function nextSlide() {
+    validSlides = Array.from(document.querySelectorAll('.slide')).filter(s => s.style.display !== 'none');
+    if (validSlides.length <= 1) return;
+    validSlides[current].classList.remove('active');
+    current = (current + 1) % validSlides.length;
+    validSlides[current].classList.add('active');
+  }
+
+  setInterval(nextSlide, 4000);
+
+  // Existing modal/filter code
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      const matchType = type === 'all' || card.dataset.type === type;
+      const matchStatus = type === 'available' ? card.dataset.status === 'available' : true;
+      card.classList.toggle('hidden', !(matchType && matchStatus));
+    });
+  }
+
+  function openModal(unitName) {
+    document.getElementById('modal-unit-name').textContent = 'Interested in: ' + unitName;
+    document.getElementById('modal-form-content').style.display = 'block';
+    document.getElementById('modal-success').style.display = 'none';
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+
+  function handleModalSubmit(e) {
+    e.preventDefault();
+    document.getElementById('modal-form-content').style.display = 'none';
+    document.getElementById('modal-success').style.display = 'block';
+    setTimeout(closeModal, 3000);
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert('Thanks! We\'ll be in touch soon.');
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
